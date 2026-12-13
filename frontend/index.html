@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rollcall | Employee Management</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/validation.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/employees.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/logo.svg" alt="" class="brand-mark" width="34" height="34">
+          <span>Rollcall</span>
+        </a>
+
+        <div class="nav-desktop">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link is-active" aria-current="page">Home</a></li>
+            <li data-auth="user" hidden><a href="contact.html" class="nav-link">Contact</a></li>
+            <li data-auth="guest"><a href="register.html" class="nav-link">Register</a></li>
+            <li data-auth="guest"><a href="login.html" class="nav-link">Login</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button type="button" class="btn btn-secondary btn-icon" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+              <svg data-theme-icon="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg data-theme-icon="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+
+            <div class="user-pill" data-auth="user" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="user-pill-label">Logged in as:</span>
+              <span class="user-pill-name" data-user-name></span>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" data-auth="user" data-logout-btn hidden>
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+        <a href="contact.html" class="nav-link" data-auth="user" hidden>Contact</a>
+        <a href="register.html" class="nav-link" data-auth="guest">Register</a>
+        <a href="login.html" class="nav-link" data-auth="guest">Login</a>
+        <div class="user-pill" data-auth="user" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="user-pill-label">Logged in as:</span>
+          <span class="user-pill-name" data-user-name></span>
+        </div>
+        <button type="button" class="btn btn-secondary" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>Dark mode</span>
+        </button>
+        <button type="button" class="btn btn-secondary" data-auth="user" data-logout-btn hidden>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <div class="container">
+      <div id="backend-status-banner" class="alert alert-warning" role="status" hidden style="margin-bottom: 24px;">
+        <span>Unable to reach the backend service right now. If the server is waking up, please retry in a moment.</span>
+        <button type="button" id="backend-retry-btn" class="btn btn-secondary btn-sm">Retry</button>
+      </div>
+
+      <!-- Logged-out View -->
+      <section id="guest-view" aria-labelledby="guest-heading">
+        <div class="hero-section">
+          <div>
+            <span class="hero-eyebrow">Small-Business Team Directory</span>
+            <h1 id="guest-heading" class="hero-title">A simpler way to manage your people.</h1>
+            <p class="hero-subtitle">
+              Keep employee information organized, accessible, and easy to manage with Rollcall.
+            </p>
+            <div class="hero-actions">
+              <a href="login.html" class="btn btn-primary">Get Started</a>
+              <a href="register.html" class="btn btn-secondary">Create Account</a>
+              <a href="contact.html" class="btn btn-ghost">Contact</a>
+            </div>
+          </div>
+
+          <div class="hero-visual-frame" aria-label="Workspace overview preview">
+            <svg class="hero-botanical-accent" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="80" cy="40" r="36" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M52 92C52 62 74 40 104 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M74 84C74 67 87 54 104 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="hero-visual-header">
+              <span class="hero-visual-title">Workspace Overview</span>
+              <span class="badge">Database Backed</span>
+            </div>
+
+            <div class="hero-mini-stats">
+              <div class="hero-mini-stat">
+                <span class="hero-mini-label">Directory</span>
+                <span class="hero-mini-value">Centralized</span>
+              </div>
+              <div class="hero-mini-stat">
+                <span class="hero-mini-label">Search</span>
+                <span class="hero-mini-value">By Department</span>
+              </div>
+              <div class="hero-mini-stat">
+                <span class="hero-mini-label">Access</span>
+                <span class="hero-mini-value">Session Auth</span>
+              </div>
+            </div>
+
+            <div class="hero-visual-list">
+              <div class="hero-preview-row">
+                <div class="hero-preview-meta">
+                  <span class="hero-preview-title">Employee Directory</span>
+                  <span class="hero-preview-sub">Search, filter by department, and update records</span>
+                </div>
+                <span class="badge">CRUD</span>
+              </div>
+              <div class="hero-preview-row">
+                <div class="hero-preview-meta">
+                  <span class="hero-preview-title">Department Summaries</span>
+                  <span class="hero-preview-sub">Real-time headcount and recent additions</span>
+                </div>
+                <span class="badge badge-warm">Metrics</span>
+              </div>
+              <div class="hero-preview-row">
+                <div class="hero-preview-meta">
+                  <span class="hero-preview-title">Session Security</span>
+                  <span class="hero-preview-sub">Authenticated access with CSRF protection</span>
+                </div>
+                <span class="badge">Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-strip">
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h2>Focused Directory</h2>
+            <p>Maintain accurate employee names, positions, departments, emails, and phone numbers in a clean table.</p>
+          </article>
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h2>Instant Search &amp; Filters</h2>
+            <p>Locate team members quickly by name, job title, email, or department without reloading the page.</p>
+          </article>
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h2>Protected Access</h2>
+            <p>Employee records are accessible only to authenticated accounts backed by persistent database storage.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Logged-in Employee Dashboard -->
+      <section id="dashboard-view" class="dashboard-shell" aria-labelledby="dashboard-heading" hidden>
+        <div class="page-header">
+          <div>
+            <h1 id="dashboard-heading" class="page-title">Employee Dashboard</h1>
+            <p class="page-subtitle">Manage your employee records, roles, and departments.</p>
+          </div>
+          <span class="badge">Signed in</span>
+        </div>
+
+        <div class="stats-grid" aria-label="Employee statistics">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Employees</div>
+              <div id="stat-total-employees" class="stat-value">0</div>
+              <div class="stat-hint">Active directory records</div>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Departments</div>
+              <div id="stat-total-departments" class="stat-value">0</div>
+              <div class="stat-hint">Distinct team functions</div>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Recently Added (7d)</div>
+              <div id="stat-recently-added" class="stat-value">0</div>
+              <div class="stat-hint">Added in the last 7 days</div>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="directory-header">
+            <div class="directory-title-group">
+              <h2 class="directory-title">Employee Records</h2>
+              <span id="directory-count-badge" class="badge">0 records</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <svg class="search-box-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <label for="employee-search" class="sr-only">Search employees</label>
+                <input type="search" id="employee-search" class="form-input" placeholder="Search employees...">
+              </div>
+
+              <div class="select-wrapper">
+                <label for="department-filter" class="sr-only">Filter by department</label>
+                <select id="department-filter" class="form-select filter-select">
+                  <option value="">All departments</option>
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+
+              <button type="button" id="clear-filters-btn" class="btn btn-ghost btn-sm" hidden>
+                Clear filters
+              </button>
+            </div>
+
+            <button type="button" id="add-employee-btn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              <span>Add Employee</span>
+            </button>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div id="employees-loading" class="card-body" aria-live="polite">
+            <div class="form-stack">
+              <span class="skeleton skeleton-line"></span>
+              <span class="skeleton skeleton-line"></span>
+              <span class="skeleton skeleton-line"></span>
+              <span class="skeleton skeleton-line"></span>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div id="employees-error" class="state-panel" hidden>
+            <div class="state-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            </div>
+            <h2 class="state-title">Unable to load employees</h2>
+            <p id="employees-error-msg" class="state-desc">Something went wrong while contacting the server.</p>
+            <button type="button" id="employees-retry-btn" class="btn btn-secondary">Retry</button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="employees-empty" class="state-panel" hidden>
+            <div class="state-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <h2 id="employees-empty-title" class="state-title">No employee records yet</h2>
+            <p id="employees-empty-desc" class="state-desc">Add your first employee to start managing records in Rollcall.</p>
+            <button type="button" id="employees-empty-reset" class="btn btn-secondary" hidden>Clear filters</button>
+          </div>
+
+          <!-- Employee Table -->
+          <div id="employees-table-wrapper" class="table-wrapper" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Employee</th>
+                  <th scope="col">Position</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employees-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="employees-pagination" class="pagination-bar" hidden>
+            <span id="pagination-info">Page 1 of 1</span>
+            <div class="pagination-controls">
+              <button type="button" id="prev-page-btn" class="btn btn-secondary btn-sm">Previous</button>
+              <button type="button" id="next-page-btn" class="btn btn-secondary btn-sm">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Rollcall Employee Management</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add / Edit Employee Modal -->
+  <div id="employee-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="employee-modal-title" class="modal-title">Add Employee</h2>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-modal-close aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="employee-form" novalidate>
+        <div class="modal-body form-stack">
+          <div id="employee-form-alert" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="form-field">
+            <label for="emp-name" class="form-label">Employee Name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="emp-name" name="employee_name" class="form-input" maxlength="100" required autocomplete="name" placeholder="e.g. Juan Dela Cruz">
+            <span class="form-error" data-error-for="employee_name"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="emp-position" class="form-label">Position <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="autocomplete-wrapper">
+                <input type="text" id="emp-position" name="position" class="form-input autocomplete-input" maxlength="100" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="position-dropdown" placeholder="e.g. Software Developer">
+                <button type="button" id="position-toggle-btn" class="autocomplete-toggle" aria-label="Toggle position suggestions" aria-expanded="false" aria-controls="position-dropdown">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul id="position-dropdown" class="autocomplete-list" role="listbox" hidden></ul>
+              </div>
+              <span class="form-error" data-error-for="position"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="emp-department" class="form-label">Department <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="emp-department" name="department" class="form-input" maxlength="100" required placeholder="e.g. IT Department">
+              <span class="form-error" data-error-for="department"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="emp-email" class="form-label">Email <span class="form-label-optional">(optional)</span></label>
+              <input type="email" id="emp-email" name="email" class="form-input" maxlength="150" autocomplete="email" placeholder="name@company.com">
+              <span class="form-error" data-error-for="email"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="emp-phone" class="form-label">Mobile Number <span class="form-label-optional">(optional)</span></label>
+              <div class="phone-input-group" id="emp-phone-group">
+                <span class="phone-prefix" aria-hidden="true">+63</span>
+                <input type="text" id="emp-phone" name="phone" class="form-input phone-digits-input" inputmode="numeric" maxlength="10" pattern="9[0-9]{9}" autocomplete="tel-national" placeholder="9171234567">
+              </div>
+              <span class="form-error" data-error-for="phone"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" id="employee-save-btn" class="btn btn-primary">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-title" class="modal-title">Delete Employee</h2>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-modal-close aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 0;">
+          Are you sure you want to delete <strong id="delete-employee-name">this employee</strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button type="button" id="delete-confirm-btn" class="btn btn-danger">Delete Employee</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
